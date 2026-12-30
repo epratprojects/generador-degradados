@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generador de degradados</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Mi generador de degradados</h1>
+      <p>Elige dos colores y un ángulo, y copia el CSS.</p>
+    </header>
+
+    <div id="vista" role="img" aria-label="Vista previa del degradado"></div>
+
+    <section class="panel" aria-label="Controles">
+      <div class="colores">
+        <label for="color1">Primer color
+          <span class="selector">
+            <input type="color" id="color1" value="#6d28d9">
+            <output id="hex1" for="color1">#6d28d9</output>
+          </span>
+        </label>
+        <label for="color2">Segundo color
+          <span class="selector">
+            <input type="color" id="color2" value="#06b6d4">
+            <output id="hex2" for="color2">#06b6d4</output>
+          </span>
+        </label>
+      </div>
+
+      <label for="angulo">Ángulo: <output id="grados" for="angulo">135°</output></label>
+      <input type="range" id="angulo" min="0" max="360" step="1" value="135">
+
+      <label for="codigo">CSS generado</label>
+      <textarea id="codigo" rows="3" readonly spellcheck="false"></textarea>
+
+      <div class="botones">
+        <button type="button" id="aleatorio">Combinación aleatoria</button>
+        <button type="button" id="copiar" class="principal">Copiar CSS</button>
+      </div>
+      <p id="aviso" role="status"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
