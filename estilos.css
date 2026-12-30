@@ -1,0 +1,88 @@
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f1117;
+  color: #f4f4f5;
+}
+
+main {
+  width: min(100%, 60rem);
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+header p { color: #a1a1aa; margin-top: .35rem; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); }
+
+#vista {
+  min-height: 14rem;
+  border-radius: 1.25rem;
+  border: 1px solid #ffffff1f;
+}
+
+.panel {
+  display: grid;
+  gap: .9rem;
+  padding: 1.25rem;
+  border-radius: 1.25rem;
+  background: #181b24;
+  border: 1px solid #ffffff14;
+}
+
+label { font-weight: 600; font-size: .95rem; }
+output { font-variant-numeric: tabular-nums; color: #c4c4cc; }
+
+.colores { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.selector { display: flex; align-items: center; gap: .6rem; margin-top: .4rem; font-weight: 400; }
+input[type="color"] {
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+input[type="range"] { width: 100%; accent-color: #8b5cf6; }
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  padding: .75rem;
+  border-radius: .75rem;
+  border: 1px solid #ffffff1f;
+  background: #0f1117;
+  color: #e4e4e7;
+  font: .9rem/1.5 ui-monospace, Menlo, monospace;
+}
+
+.botones { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+button {
+  flex: 1 1 12rem;
+  padding: .85rem 1rem;
+  border-radius: .75rem;
+  border: 1px solid #ffffff2b;
+  background: transparent;
+  color: inherit;
+  font: 600 1rem system-ui, sans-serif;
+  cursor: pointer;
+}
+button:hover { background: #ffffff12; }
+button.principal { background: #f4f4f5; color: #0f1117; }
+button.principal:hover { background: #d4d4d8; }
+:focus-visible { outline: 3px solid #a78bfa; outline-offset: 2px; }
+
+#aviso { min-height: 1.4em; color: #86efac; }
+
+@media (min-width: 48rem) {
+  main { grid-template-columns: 1.1fr 1fr; }
+  header { grid-column: 1 / -1; }
+  #vista { min-height: 100%; }
+}
